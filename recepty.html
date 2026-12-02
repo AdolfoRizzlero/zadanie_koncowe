@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konto pacjenta</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+
+<body>
+    <header>
+        <h2>Strefa pacjenta</h2>
+    </header>
+    <nav>
+        <a href="index.html">Strona główna</a>
+        <a href="recepty.html">Recepty</a>
+        <a href="skierowania.html">Skierowania</a>
+    </nav>
+    <main>
+        <section id="lewa1">
+            <img src="pacjent.png" alt="dane pacjenta">
+            <h3>Dane pacjenta</h3>
+            <p>Agnieszka</p>
+            <p>Nowak</p>
+        </section>
+        <section id="prawa1">
+            <img src="recepta.png" alt="dane recept">
+            <h3>Dane recept</h3>
+        </section>
+        <section id="lewa2">
+            <img src="lekarz.png" alt="dane lekarza">
+            <h3>Dane lekarza</h3>
+            <p>lek. Marian Kowal</p>
+            <p>numer PWZ: 4387203</p>
+        </section>
+        <section id="prawa2">
+            <script>
+                let pacjenci = {
+                    "id": "1",
+                    "imie": "Agnieszka",
+                    "nazwisko": "Nowak",
+                    "wystawca": "lek. Marian Kowal",
+                    "numer": "4387203",
+                    "recepty": [
+                        { "id": "0", "data": "8.03.2025", "kod": "1220", "lek1": "Witamina C", "lek2": "Potas", "lek3": "Syrop prawoślazowy" },
+                        { "id": "1", "data": "23.04.2025", "kod": "4634", "lek1": "APAP", "lek2": "Witamina B", "lek3": "" },
+                        { "id": "2", "data": "13.05.2025", "kod": "2913", "lek1": "Melatonina", "lek2": "", "lek3": "" },
+                        { "id": "3", "data": "30.10.2025", "kod": "1105", "lek1": "Witamina C", "lek2": "Calcium", "lek3": "Sinupret" }
+                    ]
+                };
+
+                const sekcjadocelowa = document.getElementById('prawa2');
+                pacjenci.recepty.forEach(function(recepta){
+                    const blokRecepty = document.createElement("div");
+                    blokRecepty.classList.add("recepty")
+                    const paragrafData = document.createElement("p");
+                    paragrafData.textContent = "Data wystawienia: " + recepta.data;
+                    blokRecepty.appendChild(paragrafData);
+                    const listalekow = document.createElement("ol");
+                    ["lek1", "lek2", "lek3"].forEach(function (poleLeku){
+                        const nazwaLeku = recepta[poleLeku];
+                        if(nazwaLeku && nazwaLeku.trim() !== ''){
+                            const elementListy = document.createElement("li");
+                            elementListy.textContent = nazwaLeku;
+                            listalekow.appendChild(elementListy);
+                        }
+                    });
+                blokRecepty.appendChild(listalekow);
+                const naglowekKod = document.createElement("h4");
+                naglowekKod.textContent = "Kod: " + recepta.kod;
+                blokRecepty.appendChild(naglowekKod);
+                sekcjadocelowa.appendChild(blokRecepty);
+                });
+            </script>
+        </section>
+    </main>
+    <footer>
+        <p>Autor strony: <i>D06</i></p>
+    </footer>
+</body>
+
+</html>
